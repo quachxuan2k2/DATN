@@ -1,0 +1,106 @@
+<?php
+
+namespace App\View\Components;
+
+use App\Models\Menu\Menu;
+use App\Models\Menu\MenuItem;
+use Illuminate\Support\Facades\DB;
+
+class MenuBuilder
+{
+
+    public function render()
+    {
+        $menu = new Menu();
+        $menuItems = new MenuItem();
+        $menuList = $menu->select(['id', 'name'])->get();
+        $menuList = $menuList->pluck('name', 'id')->prepend(__("menu-builder.select_menu"), 0)->all();
+
+        if ((request()->has("action") && empty(request()->input("menu"))) || request()->input("menu") == '0') {
+            return view('vendor.menu-builder.menu-html')->with("menulist", $menuList);
+        }
+
+        if (empty(request()?->input('menu'))) {
+            request()->merge(['menu' => Menu::first()->id]);
+        }
+
+        $menu = Menu::find(request()->input("menu"));
+        $allMenus = $menuItems->getAll(request()->input("menu"));
+
+        $data = ['allMenus' => $allMenus, 'indmenu' => $menu, 'menulist' => $menuList];
+
+        if (config('menu.use_roles')) {
+            $data['roles'] = DB::table(config('menu.roles_table'))->select([config('menu.roles_pk'), config('menu.roles_title_field')])->get();
+            $data['role_pk'] = config('menu.roles_pk');
+            $data['role_title_field'] = config('menu.roles_title_field');
+        }
+
+        return view('vendor.menu-builder.menu-html', $data);
+    }
+
+    public function scripts()
+    {
+        return view('vendor.menu-builder.scripts');
+    }
+
+    public function select($name = "menu", $menulist = array())
+    {
+        $html = '<select name="' . $name . '">';
+
+        foreach ($menulist as $key => $val) {
+            $active = '';
+            if (request()->input('menu') == $key) {
+                $active = 'selected="selected"';
+            }
+            $html .= '<option ' . $active . ' value="' . $key . '">' . $val . '</option>';
+        }
+        $html .= '</select>';
+        return $html;
+    }
+
+
+    /**
+     * Returns empty array if menu not found now.
+     * Thanks @sovichet
+     *
+     * @param $name
+     * @return array
+     */
+    public static function getByName($name)
+    {
+        $menu = Menu::byName($name);
+        return is_null($menu) ? [] : self::get($menu->id);
+    }
+
+    public static function get($menu_id)
+    {
+        $menuItem = new MenuItem;
+        $menu_list = $menuItem->getAll($menu_id);
+
+        $roots = $menu_list->where('menu_id', (integer) $menu_id)->where('p_id', 0);
+
+        $items = self::tree($roots, $menu_list);
+        return $items;
+    }
+
+    private static function tree($items, $all_items)
+    {
+        $data_arr = array();
+        $i = 0;
+        foreach ($items as $item) {
+            $data_arr[$i] = $item->toArray();
+            $find = $all_items->where('p_id', $item->id);
+
+            $data_arr[$i]['child'] = array();
+
+            if ($find->count()) {
+                $data_arr[$i]['child'] = self::tree($find, $all_items);
+            }
+
+            $i++;
+        }
+
+        return $data_arr;
+    }
+
+}

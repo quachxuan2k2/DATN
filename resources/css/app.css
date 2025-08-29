@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: "Roboto", sans-serif;
+    }
+
+    html {
+        box-sizing: border-box;
+    }
+
+    *,
+    *:before,
+    *:after {
+        box-sizing: inherit;
+    }
+}
+
+@layer components {
+    .title-section {
+        @apply text-4xl font-medium my-4;
+    }
+
+    .section {
+        @apply max-w-[1300px] mx-4 lg:mx-8 xl:mx-10 2xl:mx-auto;
+    }
+
+    .post-wrapper {
+        @apply pt-3;
+    }
+}
+
+.post-wrapper .prose img,
+.post-wrapper .prose figure {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 16px;
+}
+
+[x-cloak] {
+    display: none;
+}
+
+.hero-banner h3 {
+    @apply text-3xl font-medium capitalize;
+}
+
+.hero-banner h2 {
+    @apply text-5xl font-semibold uppercase;
+}
+
+.list-documentary__article iframe {
+    @apply h-auto w-full aspect-video cursor-pointer;
+}
+
+.prose iframe {
+    @apply w-full aspect-video h-auto !important;
+}
+
+/* Mobile menu */
+
+.m-menu__lv2,
+.m-menu__lv3 {
+    @apply bg-sky-700;
+}
+
+.m-menu-item__lv1 {
+    padding-left: 32px;
+}
+
+.m-menu-item__lv2 {
+    padding-left: 48px;
+}
+
+.m-menu-item__lv3 {
+    padding-left: 64px;
+}
+
+.m-menu-item__lv1:hover {
+    @apply bg-sky-600;
+}
+
+.m-menu-item__lv2:hover,
+.m-menu-item__lv3:hover {
+    @apply hover:bg-sky-500;
+}
+
+label.file-upload {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #fff;
+    border-width: 1px;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+
+.pdf-embed-element {
+    width: 100%;
+    height: 800px;
+}
+
+.image.image-style-align-center {
+    margin-left: auto;
+    margin-right: auto;
+}

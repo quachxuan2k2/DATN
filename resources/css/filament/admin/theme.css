@@ -1,0 +1,39 @@
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+/* Installation step for Curator plugin from https://filamentphp.com/plugins/awcodes-curator#installation */
+@import "../../../../node_modules/cropperjs/dist/cropper.css";
+@import "../../../../vendor/awcodes/filament-curator/resources/css/plugin.css";
+
+@config './tailwind.config.js';
+
+.curator-media-picker .fi-dropdown {
+    @apply bg-primary-500 rounded;
+}
+.curator-media-picker .fi-dropdown .fi-ac-icon-btn-group svg {
+    @apply text-white;
+}
+
+.curator-media-picker .absolute.top-0.right-0 {
+    @apply top-1 right-1;
+}
+.curator-media-picker .fi-dropdown {
+    @apply border-2 border-white shadow;
+}
+
+/* CKEDITOR */
+
+.ck-editor__editable_inline {
+    height: 400px;
+}
+
+.ck.ck-content {
+    @apply prose max-w-none h-fit !pb-12;
+}
+
+.curator-document-image {
+    @apply bg-gray-900/40 rounded-lg;
+}
+
+.curator-media-picker img {
+    object-fit: contain;
+    max-height: 320px;
+}

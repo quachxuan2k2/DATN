@@ -1,0 +1,62 @@
+.org-chart {
+    @apply text-lg tracking-wide;
+}
+.org-chart__block {
+    @apply relative px-6 py-4 my-8 border rounded-lg h-fit select-none space-y-4;
+}
+
+.org-chart__block h2 {
+    @apply text-lg uppercase font-semibold align-middle whitespace-nowrap;
+}
+.org-chart__line {
+    position: relative;
+}
+.org-chart__line::before {
+    content: "";
+    position: absolute;
+    background: #7b9fe0;
+}
+
+.org-chart__line--top::before {
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+}
+
+.org-chart__line--bottom::before {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+}
+
+.org-chart__line--middle-left::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 2px;
+    background: #7b9fe0;
+}
+
+.org-chart__line--middle-right::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 2px;
+    background: #7b9fe0;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}

@@ -1,0 +1,41 @@
+{
+    "welcome": "Chào mừng tới website",
+    "layouts": {
+        "navigation": {
+            "introduction": {
+                "title": "Giới thiệu"
+            },
+            "healthcare": {
+                "title": "Khám chữa bệnh"
+            },
+            "medical_service": {
+                "title": "Dịch vụ y tế"
+            },
+            "news": {
+                "title": "Tin tức"
+            },
+            "research_training": {
+                "title": "Nghiên cứu đào tạo"
+            },
+            "medical_info": {
+                "title": "Thông tin thuốc"
+            },
+            "specialize_article": {
+                "title": "Bài viết chuyên môn"
+            },
+            "invoice_search": {
+                "title": "Tra cứu hóa đơn"
+            },
+            "booking": {
+                "title": "Đặt lịch khám"
+            },
+            "library": {
+                "title": "Thư viện"
+            },
+            "contact": {
+                "title": "Liên hệ"
+            }
+        }
+    },
+    "page": {}
+}
